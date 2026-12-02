@@ -19,13 +19,13 @@ npm run serve        # http://localhost:8080
 Opening `www/index.html` straight from disk won't work, because browsers block JavaScript modules on `file://`.
 Once loaded over http(s) it caches itself, works offline, and can be installed with "Add to Home screen".
 
-The `Web (GitHub Pages)` workflow publishes `www/` on every push to `main`. GitHub Pages on a private repo needs a paid GitHub plan. Otherwise make the repo public or host `www/` on any static host (Netlify, Cloudflare Pages, Vercel).
+The `Web (GitHub Pages)` workflow publishes `www/` on every push to `main`. One-time setup: in the repo go to Settings → Pages → Build and deployment → Source: **GitHub Actions**. The site is then at `https://waleedhaidercodes.github.io/friendly-games/`.
 
 ## Android
 
 The Android app wraps the same web code with [Capacitor](https://capacitorjs.com/).
 
-- **From CI:** the `Android APK` workflow builds a debug APK on every push. Download it from the workflow run's Artifacts.
+- **From CI:** the `Android APK` workflow builds a debug APK on every push and attaches it to the [Latest build](../../releases/tag/latest) release. Open that page on your phone, download `friendly-games-debug.apk`, and allow installing from your browser.
 - **Locally:** `npm install`, `npx cap add android` (first time), `npx cap sync android`, then `npx cap open android` to build in Android Studio.
 
 For the Play Store you'll need a release keystore (kept secret, never committed) and a signed AAB. That's a later step.
