@@ -21,7 +21,7 @@ Every slot below is optional. If a file is missing, the game draws its own place
 | `logo.png` | 1024 × 400 | "Friendly Games" wordmark for the menu |
 | `app_icon.png` | 1024 × 1024 | Android / home-screen icon (square, no transparency, important content inside the middle 66%) |
 | `menu_bg.png` | 1080 × 1920 | Menu background (optional) |
-| `icon_<game>.png` | 512 × 360 | One card picture per game: `icon_fliprunner`, `icon_stickit`, `icon_quickdraw`, `icon_ringout`, `icon_trails` |
+| `icon_<game>.png` | 512 × 360 | One card picture per game: `icon_fliprunner`, `icon_stickit`, `icon_quickdraw`, `icon_ringout`, `icon_trails`, `icon_brickhop` |
 
 ## Flip Runner
 
@@ -38,6 +38,14 @@ Every slot below is optional. If a file is missing, the game draws its own place
 | `stick_wheel_boss.png` | 600 × 600 | Boss-stage target (every 5th stage) |
 | `stick_dart.png` | 80 × 280 | One dart pointing up, tip at the top |
 | `stick_bonus.png` | 80 × 80 | Bonus item on the rim (worth +3) |
+
+## Brick Hop
+
+| File | Size | What it is |
+|---|---|---|
+| `hopper.png` | 160 × 160 | The jumping character, feet at the bottom edge |
+| `brick_base.png` | 560 × 140 | Bottom (ground) brick |
+| `brick_1.png` … `brick_4.png` | 560 × 140 | Stacking bricks in red, blue, green, yellow |
 
 ## Ring Out
 

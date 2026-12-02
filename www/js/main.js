@@ -2,11 +2,12 @@ import { COLORS, KEYS, Match, settings, audio, isTouch } from './engine.js';
 import { loadAssets, img } from './assets.js';
 import fliprunner from './games/fliprunner.js';
 import stickit from './games/stickit.js';
+import brickhop from './games/brickhop.js';
 import quickdraw from './games/quickdraw.js';
 import ringout from './games/ringout.js';
 import trails from './games/trails.js';
 
-const GAMES = [fliprunner, stickit, quickdraw, ringout, trails];
+const GAMES = [fliprunner, stickit, brickhop, quickdraw, ringout, trails];
 
 const $ = (s) => document.querySelector(s);
 const state = load();

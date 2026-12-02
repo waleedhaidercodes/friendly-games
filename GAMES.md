@@ -14,21 +14,22 @@ Build order: single-player games first, then party (2–4 player) games, then bo
 |---|---|---|---|---|---|
 | 1 | Flip Runner | Solo, 2–4 lanes | Tap / one key to flip gravity | Playable | Gravity-flip runner |
 | 2 | Stick It | Solo (stages, boss every 5th) | Tap / Space to throw | Playable | Knife throw at a spinning target |
-| 3 | Quick Draw | 2–4 | Tap your zone | Playable | Reflex tap (original) |
-| 4 | Ring Out | 2–4 | Hold one button to dash | Playable | Sumo / spinning-top arena |
-| 5 | Neon Trails | 2–4 | Left / right to turn | Playable | Snake arena |
+| 3 | Brick Hop | Solo | Tap / Space to jump | Playable | Stack jump |
+| 4 | Quick Draw | 2–4 | Tap your zone | Playable | Reflex tap (original) |
+| 5 | Ring Out | 2–4 | Hold one button to dash | Playable | Sumo / spinning-top arena |
+| 6 | Neon Trails | 2–4 | Left / right to turn | Playable | Snake arena |
 
 ## In progress
 
 | Game | Modes | Notes |
 |---|---|---|
-| Brick Hop | Solo, then 2–4 | Tap to jump onto bricks sliding in from the sides; stack as high as you can |
+| Hoop Swipe | Solo timed, then 2–4 | Swipe up to shoot; moving hoop in later levels |
 
 ## Queued: single player first
 
 | Order | Game | Genre in reference app | Planned modes |
 |---|---|---|---|
-| 1 | Hoop Swipe | Basketball swipe shots | Solo timed, 2–4 turns |
+| 1 | Brick Hop multiplayer | Stack jump | 2–4 side by side |
 | 2 | Wing Dunk | Flappy flight through hoops | Solo, 2–4 lanes |
 | 3 | Wheelie Hold | Motorbike wheelie balance | Solo, 2 split |
 | 4 | Sort It | Ring / colour sort puzzle | Solo levels |
@@ -93,4 +94,5 @@ Wrestle, Wheelie, DriveAhead, SoccerPhysics, SlotCars, Racing, GravityRun, Stack
 ## Change log
 
 - 2026-12-02: v0.1 scaffold with Quick Draw, Ring Out, Neon Trails.
+- 2026-12-02: v0.3 Brick Hop.
 - 2026-12-02: v0.2 renamed to Friendly Games, bright cartoon style, keyboard controls (web), solo mode with best scores, Flip Runner and Stick It, art/sound drop-in slots, Android build setup.
