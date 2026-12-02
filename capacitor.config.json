@@ -1,0 +1,7 @@
+{
+  "appId": "com.friendlygames.app",
+  "appName": "Friendly Games",
+  "webDir": "www",
+  "backgroundColor": "#2f9bff",
+  "android": { "allowMixedContent": false }
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ff4f5e">
+<title>Friendly Games</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* VOICE occasion: a bright party box for friends around one phone
+     IDEA a cardboard game box lid: four player-color quadrants, chunky outlined stickers
+     PICTURE the game cards themselves, each a sticker with its own color
+     COLOUR red #ff4f5e, blue #2f9bff, green #3fcf5e, yellow #ffc21a on ink #263042 and white
+     TYPE Baloo 2 throughout
+     LAYOUT one column of controls, then a grid of game cards; same on phone and desktop */
+  :root { color-scheme: light; --ink:#263042; --red:#ff4f5e; --blue:#2f9bff; --green:#3fcf5e; --yellow:#ffc21a; --paper:#fff; --muted:#5b6578; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; min-width:0; }
+  html,body { margin:0; height:100%; color:var(--ink); font:16px/1.4 "Baloo 2", system-ui, sans-serif; overscroll-behavior:none; user-select:none; -webkit-user-select:none; }
+  body { background:var(--blue) conic-gradient(from 45deg at 50% 50%, var(--blue) 0 25%, var(--green) 0 50%, var(--yellow) 0 75%, var(--red) 0 100%) fixed; }
+  [hidden] { display:none !important; }
+  #stage { position:fixed; top:0; left:50%; transform:translateX(-50%); touch-action:none; display:block; box-shadow:0 0 0 4px var(--ink); }
+  #menu { max-width:720px; margin:0 auto; padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left)); }
+  .lid { background:var(--paper); border:4px solid var(--ink); border-radius:28px; box-shadow:0 8px 0 var(--ink); padding:18px; margin:8px 0 22px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  h1 { font-size:clamp(30px,8vw,44px); line-height:1; margin:0; letter-spacing:-0.02em; }
+  h1 span:nth-child(1){color:var(--red)} h1 span:nth-child(2){color:var(--blue)}
+  .icon-btn { background:var(--yellow); border:3px solid var(--ink); box-shadow:0 4px 0 var(--ink); color:var(--ink); width:48px; height:48px; border-radius:14px; font-size:20px; flex:none; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; flex-wrap:wrap; }
+  .label { font-weight:700; font-size:17px; }
+  .segs { display:flex; gap:8px; }
+  .seg { width:48px; height:46px; border-radius:12px; border:3px solid var(--ink); background:#fff; color:var(--ink); font:800 20px "Baloo 2",sans-serif; box-shadow:0 4px 0 var(--ink); }
+  .seg.on { background:var(--blue); color:#fff; }
+  .seg:disabled { opacity:.3; }
+  button:active { transform:translateY(3px); box-shadow:0 1px 0 var(--ink) !important; }
+  #lineup { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+  .chip { padding:4px 14px; border-radius:999px; color:#fff; font-weight:800; font-size:15px; border:3px solid var(--ink); text-shadow:0 2px 0 var(--ink); }
+  h2 { color:#fff; font-size:26px; margin:22px 4px 10px; text-shadow:0 3px 0 var(--ink); -webkit-text-stroke:1px var(--ink); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+  .card { text-align:left; background:var(--paper); border:4px solid var(--ink); color:var(--ink); border-radius:22px; padding:0 0 12px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 6px 0 var(--ink); font-family:inherit; }
+  .card.off { filter:grayscale(.85) brightness(.92); }
+  .card .art { background:var(--c); height:92px; display:flex; align-items:center; justify-content:center; border-bottom:4px solid var(--ink); }
+  .card .art img { max-height:84px; max-width:90%; }
+  .card .emoji { font-size:46px; }
+  .card .t { font-weight:800; font-size:20px; padding:8px 12px 0; line-height:1.1; }
+  .card .s { color:var(--muted); font-size:14px; padding:2px 12px; line-height:1.25; }
+  .card .n { font-size:13px; font-weight:700; padding:4px 12px 0; color:var(--blue); }
+  #howto { position:fixed; inset:0; background:rgba(38,48,66,.6); display:flex; align-items:center; justify-content:center; padding:16px; }
+  .sheet { background:#fff; border:4px solid var(--ink); border-radius:26px; box-shadow:0 8px 0 var(--ink); padding:22px; max-width:440px; width:100%; }
+  .sheet h3 { margin:0 0 6px; font-size:28px; }
+  .sheet p { margin:8px 0; font-size:17px; }
+  #howto-keys { color:var(--blue); font-weight:700; font-size:15px; }
+  .actions { display:flex; gap:12px; margin-top:16px; }
+  .btn { flex:1; height:56px; border-radius:16px; border:3px solid var(--ink); font:800 20px "Baloo 2",sans-serif; box-shadow:0 5px 0 var(--ink); }
+  .btn.primary { background:var(--green); color:#fff; text-shadow:0 2px 0 var(--ink); }
+  .btn.primary:disabled { background:#c9cfdb; }
+  .btn.ghost { background:#fff; color:var(--ink); }
+</style>
+</head>
+<body>
+  <main id="menu">
+    <section class="lid">
+      <header>
+        <h1><span>Friendly</span> <span>Games</span></h1>
+        <button class="icon-btn" id="sound" aria-label="Toggle sound">🔊</button>
+      </header>
+      <div class="row"><span class="label">Players</span><div class="segs" id="humans"></div></div>
+      <div class="row"><span class="label">CPU opponents</span><div class="segs" id="cpus"></div></div>
+      <div id="lineup"></div>
+    </section>
+    <h2>Solo</h2>
+    <div class="grid" id="solo"></div>
+    <h2>Party</h2>
+    <div class="grid" id="party"></div>
+  </main>
+
+  <div id="howto" hidden>
+    <div class="sheet">
+      <h3 id="howto-title"></h3>
+      <p id="howto-text"></p>
+      <p id="howto-target"></p>
+      <p id="howto-keys"></p>
+      <div class="actions">
+        <button class="btn ghost" id="back">Back</button>
+        <button class="btn primary" id="play">Play</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="stage" hidden></canvas>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
